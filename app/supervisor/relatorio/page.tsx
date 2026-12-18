@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
@@ -61,10 +62,15 @@ export default function RelatorioPDF() {
   }, [router]);
 
   const imprimirRelatorio = (tipo: 'todos' | 'graficos') => {
-    setModoImpressao(tipo);
-    setTimeout(() => {
+    flushSync(() => setModoImpressao(tipo));
+    const tituloAnterior = document.title;
+    const escopo = equipamentoFiltro === 'todos' ? 'Todos os equipamentos' : equipamentoFiltro;
+    document.title = `Relatório de ${tipo === 'graficos' ? 'gráficos' : 'ocorrências'} - ${escopo}`;
+    try {
       window.print();
-    }, 100);
+    } finally {
+      document.title = tituloAnterior;
+    }
   };
 
   const equipamentosDisponiveis = useMemo(() => Array.from(new Set(falhas.map(f => f.equipamento?.trim()).filter(Boolean))).sort(), [falhas]);
@@ -135,9 +141,10 @@ export default function RelatorioPDF() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => imprimirRelatorio('todos')}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg font-semibold shadow transition cursor-pointer text-sm"
+            disabled={carregando || falhasFiltradas.length === 0}
+            className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg font-semibold shadow transition cursor-pointer text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            📋 Imprimir Relatório Completo
+            {equipamentoFiltro === 'todos' ? 'Salvar PDF de todos os equipamentos' : 'Salvar PDF do equipamento'}
           </button>
 
           <button
@@ -147,11 +154,20 @@ export default function RelatorioPDF() {
             📊 Imprimir Relatório de Gráficos
           </button>
         </div>
-        <div className="print:hidden grid sm:grid-cols-3 gap-2 w-full mt-3">
+        <div className="print:hidden grid sm:grid-cols-3 items-end gap-2 w-full mt-3">
           <select value={periodo} onChange={e => setPeriodo(e.target.value)} className="border border-gray-300 rounded-lg p-2 text-sm"><option value="todos">Todo o período</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 3 meses</option><option value="180">Últimos 6 meses</option><option value="365">Último ano</option></select>
-          <select value={equipamentoFiltro} onChange={e => setEquipamentoFiltro(e.target.value)} className="border border-gray-300 rounded-lg p-2 text-sm"><option value="todos">Todos os equipamentos</option>{equipamentosDisponiveis.map(e => <option key={e} value={e}>{e}</option>)}</select>
+          <label className="flex flex-col gap-1 text-sm font-semibold">
+            Equipamento do relatório
+            <select value={equipamentoFiltro} onChange={e => setEquipamentoFiltro(e.target.value)} className="border border-gray-300 rounded-lg p-2 text-sm font-normal">
+              <option value="todos">Todos os equipamentos</option>
+              {equipamentosDisponiveis.map(e => <option key={e} value={e}>{e}</option>)}
+            </select>
+          </label>
           <select value={tipoFiltro} onChange={e => setTipoFiltro(e.target.value)} className="border border-gray-300 rounded-lg p-2 text-sm"><option value="todos">Todos os tipos de parada</option><option value="nao_programada">Não programada</option><option value="programada">Programada</option><option value="sem_parada">Sem parada</option><option value="nao_informado">Não informado</option></select>
         </div>
+        <p className="w-full text-sm text-gray-600">
+          Para baixar um PDF separado, selecione o equipamento e escolha “Salvar como PDF” na janela de impressão.
+        </p>
       </div>
 
       {/* CONTEÚDO DO RELATÓRIO FORMATADO PARA IMPRESSÃO */}
@@ -161,6 +177,7 @@ export default function RelatorioPDF() {
             {modoImpressao === 'graficos' ? 'Relatório Executivo - Estatísticas de Manutenção' : 'Relatório de Ocorrências e Soluções'}
           </h1>
           <p className="text-sm text-gray-600 mt-1">Chão de Fábrica - Manutenção Industrial</p>
+          {equipamentoFiltro !== 'todos' && <p className="text-sm font-semibold mt-1">Equipamento: {equipamentoFiltro}</p>}
           <p className="text-xs text-gray-500 mt-1">Data de Emissão: {new Date().toLocaleDateString('pt-BR')}</p>
         </div>
 
