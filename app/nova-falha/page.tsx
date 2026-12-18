@@ -103,7 +103,7 @@ export default function NovaFalha() {
   // SE O ENVIO FOI CONCLUÍDO COM SUCESSO, EXIBE ESTE CARD ELEGANTE
   if (sucesso) {
     return (
-      <main className="min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
+      <main className="workspace-screen min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
         <div className="bg-gray-800 border border-gray-700 p-8 rounded-2xl shadow-2xl w-full max-w-md text-center space-y-6">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-500/10 text-green-400 mb-2 border border-green-500/20 text-2xl animate-bounce">
             ✅
@@ -147,7 +147,7 @@ export default function NovaFalha() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-900 text-white p-4 sm:p-6">
+    <main className="workspace-screen min-h-screen bg-gray-900 text-white p-4 sm:p-6">
       <div className="max-w-2xl mx-auto space-y-6">
         
         {/* CABEÇALHO */}
