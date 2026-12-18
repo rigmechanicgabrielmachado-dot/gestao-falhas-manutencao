@@ -1,3 +1,164 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --ink: #101e2b;
+  --surface: #192c3b;
+  --surface-raised: #203747;
+  --line: #345063;
+  --muted: #b2c4d1;
+  --accent: #5ce0cc;
+  --primary: #087f78;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+}
+
+.workspace-header {
+  position: relative;
+  z-index: 2;
+  background: #132433;
+  border-bottom: 1px solid var(--line);
+  color: #f2f7fa;
+}
+
+.workspace-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px clamp(16px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.workspace-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: #69ead7;
+  background: #19463f;
+  border: 1px solid #34796f;
+  box-shadow: 0 4px 16px #071b2480;
+}
+
+.brand-mark svg { width: 32px; height: 32px; }
+.workspace-brand strong { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.035em; }
+.workspace-brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+.workspace-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.workspace-nav a {
+  color: #c4d3de;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 13px;
+  border-radius: 9px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.workspace-nav a:hover { background: #243b4c; color: white; }
+.workspace-nav a[aria-current="page"] { background: #20483f; color: #84f1df; }
+
+.workspace-screen {
+  min-height: calc(100vh - 78px);
+  background-color: var(--ink);
+  background-image: radial-gradient(ellipse at 95% 0%, #214b5380, transparent 42%);
+  color: #edf4f8;
+}
+
+.workspace-screen .bg-gray-800 { background-color: var(--surface); }
+.workspace-screen .bg-gray-900 { background-color: #132433; }
+.workspace-screen .bg-gray-700 { background-color: var(--surface-raised); }
+.workspace-screen .border-gray-700 { border-color: var(--line); }
+.workspace-screen .text-gray-400,
+.workspace-screen .text-gray-500 { color: var(--muted); }
+.workspace-screen .text-blue-400,
+.workspace-screen .text-yellow-400 { color: var(--accent); }
+.workspace-screen .bg-blue-600,
+.access-card .bg-blue-600 { background-color: var(--primary); }
+.workspace-screen .hover\:bg-blue-700:hover,
+.access-card .hover\:bg-blue-700:hover { background-color: #066c65; }
+.workspace-screen .bg-purple-600 { background-color: #465c80; }
+.workspace-screen .rounded-lg,
+.workspace-screen .rounded-xl,
+.workspace-screen .rounded-2xl { border-radius: 14px; }
+.workspace-screen h1 { letter-spacing: -0.04em; line-height: 1.2; }
+.workspace-screen h2 { letter-spacing: -0.025em; }
+.workspace-screen .shadow-md,
+.workspace-screen .shadow-lg,
+.workspace-screen .shadow-xl { box-shadow: 0 8px 24px #07131d40; }
+
+.access-screen {
+  min-height: calc(100vh - 78px);
+  background: radial-gradient(ellipse at 25% 20%, #275761 0%, transparent 45%),
+    linear-gradient(135deg, #101e2b, #192c3b);
+}
+
+.access-card {
+  border: 1px solid #d8e4e9;
+  border-radius: 22px;
+  box-shadow: 0 20px 60px #07131d55;
+}
+
+.access-card .brand-mark { width: 54px; height: 54px; }
+.access-card h1 { letter-spacing: -0.04em; }
+.access-card a { color: #08746d; }
+
+.report-screen { background: #f1f5f7; }
+.report-screen > .print\:hidden { color: #183344; }
+.report-screen > .print\:hidden button.bg-emerald-600,
+.report-screen > .print\:hidden button.bg-blue-600 {
+  background-color: var(--primary);
+}
+.report-screen > .print\:hidden button:hover { background-color: #066c65; }
+.report-screen h1 { color: #173345; letter-spacing: -0.035em; }
+.report-screen > .max-w-4xl {
+  background: white;
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid #d7e2e8;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #102c4012;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #18b9a7;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .workspace-header-inner { gap: 12px; padding: 12px 16px; }
+  .workspace-nav { width: 100%; gap: 2px; }
+  .workspace-nav a { padding: 7px 9px; font-size: 12px; }
+}
+
+@media print {
+  .workspace-header { display: none !important; }
+  .report-screen h1 { color: black; }
+  .report-screen { background: white !important; padding: 0 !important; }
+  .report-screen > .max-w-4xl {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
