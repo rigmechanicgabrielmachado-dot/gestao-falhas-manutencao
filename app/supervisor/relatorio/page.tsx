@@ -181,9 +181,9 @@ export default function RelatorioPDF() {
                 <div className="border-2 border-blue-200 p-4 rounded-lg bg-blue-50 break-inside-avoid"><div className="text-xs uppercase text-blue-700 font-semibold">Ocorrências</div><div className="text-2xl font-bold text-blue-900">{falhasFiltradas.length}</div></div>
                 <div className="border-2 border-orange-200 p-4 rounded-lg bg-orange-50 break-inside-avoid"><div className="text-xs uppercase text-orange-700 font-semibold">Não programadas</div><div className="text-2xl font-bold text-orange-900">{naoProgramadas.length}</div></div>
                 <div className="border-2 border-red-200 p-4 rounded-lg bg-red-50 break-inside-avoid"><div className="text-xs uppercase text-red-700 font-semibold">Downtime total</div><div className="text-2xl font-bold text-red-900">{formatarDuracao(downtimeTotalMin)}</div></div>
-                <div className="border-2 border-emerald-200 p-4 rounded-lg bg-emerald-50 break-inside-avoid"><div className="text-xs uppercase text-emerald-700 font-semibold">MTTR</div><div className="text-2xl font-bold text-emerald-900">{falhasComDowntime.length ? formatarDuracao(mttrMin) : 'Sem dados'}</div></div>
+                <div className="border-2 border-emerald-200 p-4 rounded-lg bg-emerald-50 break-inside-avoid"><div className="text-xs uppercase text-emerald-700 font-semibold">MTTR (Tempo Médio de Reparo)</div><div className="text-2xl font-bold text-emerald-900">{falhasComDowntime.length ? formatarDuracao(mttrMin) : 'Sem dados'}</div></div>
               </div>
-              <p className="text-[10px] text-gray-500">Downtime e MTTR consideram somente paradas não programadas com início e retorno preenchidos.</p>
+              <p className="text-[10px] text-gray-500">Downtime e MTTR (Tempo Médio de Reparo) consideram somente paradas não programadas com início e retorno preenchidos.</p>
 
                 {/* 1. TOP EQUIPAMENTOS */}
                 <div className="border border-gray-300 p-5 rounded-lg space-y-3 bg-gray-50/50 break-inside-avoid">
@@ -214,7 +214,7 @@ export default function RelatorioPDF() {
 
                 <div className="border border-gray-300 p-5 rounded-lg bg-white break-inside-avoid">
                   <h3 className="text-xs font-bold text-gray-800 uppercase mb-3">🏆 Ranking de Equipamentos</h3>
-                  <table className="w-full text-xs border-collapse"><thead><tr><th className="text-left p-2 bg-gray-200">Equipamento</th><th className="p-2 bg-blue-100 text-blue-800">Ocorrências</th><th className="p-2 bg-orange-100 text-orange-800">Não programadas</th><th className="p-2 bg-red-100 text-red-800">Downtime</th><th className="p-2 bg-emerald-100 text-emerald-800">MTTR</th></tr></thead><tbody>{rankingEquipamentos.map(r => <tr key={r.nome} className="border-b border-gray-200"><td className="p-2 font-semibold">{r.nome}</td><td className="p-2 text-center text-blue-800">{r.ocorrencias}</td><td className="p-2 text-center text-orange-800">{r.naoProgramadas}</td><td className="p-2 text-center text-red-800">{formatarDuracao(r.downtime)}</td><td className="p-2 text-center text-emerald-800">{formatarDuracao(r.mttr)}</td></tr>)}</tbody></table>
+                  <table className="w-full text-xs border-collapse"><thead><tr><th className="text-left p-2 bg-gray-200">Equipamento</th><th className="p-2 bg-blue-100 text-blue-800">Ocorrências</th><th className="p-2 bg-orange-100 text-orange-800">Não programadas</th><th className="p-2 bg-red-100 text-red-800">Downtime</th><th className="p-2 bg-emerald-100 text-emerald-800">MTTR (Tempo Médio de Reparo)</th></tr></thead><tbody>{rankingEquipamentos.map(r => <tr key={r.nome} className="border-b border-gray-200"><td className="p-2 font-semibold">{r.nome}</td><td className="p-2 text-center text-blue-800">{r.ocorrencias}</td><td className="p-2 text-center text-orange-800">{r.naoProgramadas}</td><td className="p-2 text-center text-red-800">{formatarDuracao(r.downtime)}</td><td className="p-2 text-center text-emerald-800">{formatarDuracao(r.mttr)}</td></tr>)}</tbody></table>
                 </div>
 
                 {/* 2. OCORRÊNCIAS POR SINTOMA */}
