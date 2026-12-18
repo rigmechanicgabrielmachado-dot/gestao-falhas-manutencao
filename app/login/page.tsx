@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { BrandMark } from '../components/WorkspaceHeader';
 
 
 export default function LoginPage() {
@@ -43,11 +44,12 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-      <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-md space-y-6">
+    <main className="access-screen min-h-screen flex items-center justify-center p-4">
+      <div className="access-card bg-white p-8 rounded-xl shadow-md w-full max-w-md space-y-6">
         
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800">Manutenção Industrial</h1>
+          <BrandMark />
+          <h1 className="text-2xl font-bold text-gray-800 mt-4">Acesso à manutenção</h1>
           <p className="text-sm text-gray-500 mt-1">Faça login para continuar</p>
         </div>
 

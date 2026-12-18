@@ -469,7 +469,7 @@ if (verificando) {
 
 return (
 
-<main className="min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
+<main className="workspace-screen min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
 
 <div className="text-center text-yellow-400">A verificar credenciais de acesso...</div>
 
@@ -482,7 +482,7 @@ return (
 
 return (
 
-<main className="min-h-screen bg-gray-900 text-white p-4 sm:p-6">
+<main className="workspace-screen min-h-screen bg-gray-900 text-white p-4 sm:p-6">
 
 <div className="max-w-4xl mx-auto space-y-6">
 

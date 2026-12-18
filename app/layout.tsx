@@ -1,33 +1,19 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import WorkspaceHeader from './components/WorkspaceHeader';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Gestão de Falhas - Manutenção',
+  title: 'Gestão da Manutenção',
   description: 'Sistema de registo e consulta de falhas industriais em equipamentos de drilling',
   manifest: '/manifest.json',
-  themeColor: '#111827',
+  themeColor: '#101e2b',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
     title: 'Manutenção',
-  },
-  openGraph: {
-    images: [
-      {
-        url: 'https://bolt.new/static/og_default.png',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: [
-      {
-        url: 'https://bolt.new/static/og_default.png',
-      },
-    ],
   },
 };
 
@@ -39,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="pt">
       <body className={inter.className}>
+        <WorkspaceHeader />
         {children}
         <script
           dangerouslySetInnerHTML={{
