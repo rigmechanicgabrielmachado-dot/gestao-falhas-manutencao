@@ -128,7 +128,7 @@ export default function RelatorioPDF() {
   const topEquipamentos = rankingEquipamentos.slice(0, 5).map(item => [item.nome, item.ocorrencias] as [string, number]);
 
   return (
-    <main className="min-h-screen bg-white text-black p-8">
+    <main className="report-screen min-h-screen bg-white text-black p-4 sm:p-8">
       {/* BOTÕES DE CONTROLO (NÃO SAEM NO PDF) */}
       <div className="print:hidden flex flex-wrap justify-between items-center mb-8 pb-4 border-b border-gray-300 max-w-4xl mx-auto gap-4">
         <Link
