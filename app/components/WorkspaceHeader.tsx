@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 const links = [
@@ -13,11 +14,8 @@ const links = [
 
 export function BrandMark() {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M20 4 34 12v16l-14 8L6 28V12L20 4Z" stroke="currentColor" strokeWidth="2.4" />
-        <path d="M10 22h7l3-9 4 14 3-8h4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+    <span className="brand-mark">
+      <Image src="/constellation.jpg" alt="Constellation" width={547} height={365} unoptimized />
     </span>
   );
 }

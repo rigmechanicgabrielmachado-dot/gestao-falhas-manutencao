@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import Link from 'next/link';
+import { BrandMark } from './components/WorkspaceHeader';
 
 import { supabase } from '@/lib/supabase';
 
@@ -336,6 +337,8 @@ return (
 
 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
 
+<div className="home-heading">
+<BrandMark />
 <div>
 
 <h1 className="text-2xl sm:text-3xl font-bold text-blue-400">
@@ -350,6 +353,7 @@ Equipamentos de Drilling - Manutenção Industrial (Aprovadas)
 
 </p>
 
+</div>
 </div>
 
 
